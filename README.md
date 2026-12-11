@@ -1,69 +1,84 @@
-# Career Copilot 🚀
+<p align="center">
+  <a href="#run-locally">
+    <img src="docs/readme/hero.webp" alt="Career Copilot: the words Career Copilot and the line A personal AI roadmap for your career and studies, next to a screenshot of the landing page, Chart Your Course to Success." width="100%">
+  </a>
+</p>
 
-**One Stop Personalized AI-Powered Career & Education Advisor**
+<h1 align="center">Career Copilot</h1>
 
----
+<p align="center">
+  <b>A personal AI roadmap for your career and studies.</b><br>
+  <a href="#run-locally"><b>Run it locally →</b></a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#limits">Limits</a>
+</p>
 
-## 💡 Overview
-Career Copilot is a dynamic, modern website designed to guide students in their career and education journey. This project uses the Google Gemini API to provide a **personalized roadmap** and curated **courses** based on user input, and includes a **task reminder system**.
+<p align="center">
+  <img alt="Express + Groq" src="https://img.shields.io/badge/Express-Groq-2563eb?style=flat-square&labelColor=111827">
+  <img alt="Hackathon project" src="https://img.shields.io/badge/built_for-a_hackathon-2563eb?style=flat-square&labelColor=111827">
+  <img alt="Status: kept for record" src="https://img.shields.io/badge/status-kept_for_record-8a8f98?style=flat-square">
+</p>
 
----
+<!-- product-summary:start -->
+Career Copilot is a one-stop career and education advisor for students, built for a hackathon. You enter your name, education branch and interests, and it generates a step-by-step career roadmap and **3 to 4** recommended online courses, next to a simple task list that stays in your browser. It is kept here as a record of that project.
+<!-- product-summary:end -->
 
-## 🖥️ Features
+![Career Copilot: the landing page with the gradient Career Copilot wordmark, the headline Chart Your Course to Success. and a Get Started for Free button.](docs/readme/screenshot-main.webp)
 
-1.  **Dynamic Onboarding**
-    -   Collects user's Name, Education Branch, and Interests via text input.
+## What it does
 
-2.  **AI-Powered Dashboard**
-    -   **Roadmap Tab**: Generates a real-time, step-by-step career roadmap tailored to the user's profile and interests.
-    -   **Courses Tab**: Recommends a personalized list of online courses.
-    -   **Tasks Tab**: A simple to-do list with localStorage persistence to track personal goals.
+| Feature | What you get |
+| --- | --- |
+| **Onboarding** | Collects your name, education branch and interests. |
+| **Roadmap** | A step-by-step career roadmap tailored to your profile, each step with a title and a short, encouraging description. |
+| **Courses** | **3 to 4** online courses with a platform, why each is useful and a difficulty level, each linking to a search for it. |
+| **Tasks** | A simple to-do list saved in localStorage. |
+| **UI** | A clean, responsive layout for phones and desktops. |
 
-3.  **Modern, Professional UI**
-    -   Clean, responsive, and intuitive design suitable for all devices.
+## Run locally
 
----
+Needs Node.js and npm, and a Groq API key.
 
-## ⚙️ Tech Stack
+```bash
+git clone https://github.com/dhrma-tech/Career-Copilot.git
+cd Career-Copilot
+npm install
+```
 
--   **Frontend**: HTML, CSS, JavaScript
--   **Backend**: Node.js, Express.js
--   **AI Model**: Google Gemini 1.5 Flash
--   **Data Persistence**: Browser LocalStorage for tasks and user sessions.
+Create a `.env` file in the root (never commit it). The server reads the Groq key from a variable named `GOOGLE_API_KEY`:
 
----
+```bash
+GOOGLE_API_KEY=your-groq-api-key
+```
 
-## 🚀 How to Run
+```bash
+npm start                 # API on http://localhost:3000 (POST /generate)
+```
 
-### Prerequisites
--   Node.js and npm installed.
--   A Google AI Studio API Key.
+Then open `index.html` in your browser. The dashboard sends its requests to the hosted backend URL in `dashboard.js`; to use your local server, change it to `http://localhost:3000/generate`.
 
-### 1. Setup
-1.  Clone this repository.
-2.  Navigate into the `career_copilot` directory:
-    ```bash
-    cd career-copilot
-    ```
-3.  Install the backend dependencies:
-    ```bash
-    npm install
-    ```
-4.  Create a file named `.env` in the root directory.
-5.  Add your API key to the `.env` file:
-    ```
-    API_KEY=YOUR_GOOGLE_AI_API_KEY
-    ```
+## How it works
 
-### 2. Running the Application
-1.  **Start the Backend Server:**
-    Open a terminal in the project directory and run:
-    ```bash
-    npm start
-    ```
-    The server will be running at `https://career-copilot-backend-u39g.onrender.com`.
+The static frontend (`index.html`, `dashboard.html`, `script.js`, `dashboard.js`, `style.css`) stores your profile in localStorage and posts it to `POST /generate` with a type, `roadmap` or `courses`. The Express server in [`server.js`](server.js) builds a prompt for that type and asks Groq (`llama-3.1-8b-instant`) to answer as ready-to-insert HTML cards, which the dashboard drops into the matching tab.
 
-2.  **Open the Frontend:**
-    Open the `index.html` file in your web browser.
+| Layer | Tech |
+| --- | --- |
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Node.js, Express |
+| AI | Groq via `groq-sdk` (earlier versions used Google Gemini 1.5 Flash) |
+| Storage | Browser localStorage for tasks and the user session |
 
-You can now use the application, and it will communicate with your local server to get AI-generated advice!
+## Limits
+
+- Kept for the record: not maintained.
+- The hosted backend on Render (`career-copilot-backend-u39g.onrender.com`) no longer responds, so the dashboard only works against a local server.
+- The API key variable is named `GOOGLE_API_KEY` even though it holds a Groq key.
+- AI output is inserted as HTML without sanitising it.
+
+## Credits
+
+Built by **Dharmaraj Aparadh** ([@dhrma-tech](https://github.com/dhrma-tech)).
+
+## License
+
+No license has been chosen yet: all rights reserved until the owner adds one.
